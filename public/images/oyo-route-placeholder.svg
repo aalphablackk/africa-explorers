@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Oyo route archive placeholder</title>
+  <desc id="desc">Abstract forest and gold route lines for a tourism profile awaiting verified photography.</desc>
+  <rect width="1200" height="760" fill="#123C32"/>
+  <path d="M-60 610 C180 450 330 690 540 480 S930 270 1260 430" fill="none" stroke="#C59B54" stroke-width="10" opacity=".9"/>
+  <path d="M-80 190 C160 320 330 70 520 240 S910 540 1260 190" fill="none" stroke="#E6EDE7" stroke-width="5" opacity=".55"/>
+  <circle cx="290" cy="500" r="18" fill="#C59B54"/>
+  <circle cx="820" cy="360" r="18" fill="#C59B54"/>
+  <path d="M0 0h1200v760H0z" fill="url(#wash)"/>
+  <text x="72" y="120" fill="#C59B54" font-family="Georgia, serif" font-size="34" letter-spacing="6">OYO ROUTE ARCHIVE</text>
+  <text x="72" y="170" fill="#E6EDE7" font-family="Arial, sans-serif" font-size="18" letter-spacing="2">VERIFIED PHOTOGRAPHY PENDING</text>
+  <defs>
+    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17211F" stop-opacity=".25"/><stop offset="1" stop-color="#123C32" stop-opacity=".15"/></linearGradient>
+  </defs>
+</svg>
