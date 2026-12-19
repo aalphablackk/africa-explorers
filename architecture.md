@@ -73,3 +73,23 @@ A compact compass-star mark sits before a high-contrast `Africa Explorers` wordm
 
 ### Signature brand color
 Deep forest green `#123C32` is the ownable signature color, used for the wordmark, primary buttons and section anchors.
+
+
+## Expanded frontend structure
+
+The frontend remains a route-driven React application, but the independent work is now organized into four experience families:
+
+- Public website: home, about, membership, destinations, states, events, local products, tour catalogue and contact.
+- Account and member dashboard: login/support screens, overview, profile/card/QR, membership, savings, trips, family travellers, tours, bookings, benefits, transactions and settings.
+- Administration previews: national administration at `/admin` and role-separated state administration at `/state-admin`.
+- Backend replacement seams: local fixture access through `src/services/mockServices.ts`.
+
+New pages deliberately use existing primitives such as `PageTitle`, `Button`, `Field`, `ProfileField`, `PaymentStatus`, `MockNotice`, cards, tables and responsive layout utilities. This keeps the new workflows visually consistent with the forest-atlas direction instead of introducing a second dashboard design language.
+
+### Service replacement strategy
+
+Page components should call service functions and render loading, empty, error and success states around the result. The current `mockServices` module returns local fixtures synchronously so the prototype works offline. When Django is available, the same functions should become asynchronous API calls using an environment-configured base URL. Secrets, Paystack secret keys and permission decisions must remain server-side.
+
+### State content rule
+
+The reusable state page remains a content-safe template. FCT uses its six Area Councils in the local-administration section rather than presenting FCT as a state with LGAs. State-specific population, history, political office-holder, representative and LGA/Area Council facts remain source-verification work.

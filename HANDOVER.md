@@ -87,3 +87,32 @@ All member, savings, tour, date, price, availability and administrative records 
 - `git diff --check` passed.
 - Existing route structure, design system, photography, animations and responsive layout direction were preserved.
 - The branch remains separate from `main` and is ready for review through PR #1.
+
+
+## Expanded frontend scope from the latest brief
+
+The frontend now covers the independent pre-backend work for the public website, member experience and administration previews. New public surfaces include `/membership`, `/events`, `/products`, `/tours` and `/tours/:id`. New account-support screens include `/forgot-password`, `/reset-password` and `/verify-email`. The existing state directory and reusable state detail pages remain available for all 36 states and FCT.
+
+The dashboard now includes membership details, savings contribution entry, trip planning and trip detail, family travellers, upcoming tours, booking records, Platinum benefits, transaction history and account settings. The settings surface includes public-profile visibility and QR regeneration affordances while clearly stating that backend permissions enforce the real result. The `/state-admin` preview separates Coordinator and Auditor views without granting local authority.
+
+## Mock service and API handover
+
+New fixture data lives in `src/services/mockServices.ts` rather than inside page components. It exposes API-shaped functions for events, products, trips, bookings, states, destinations and tours. These functions are the replacement seam for Django API calls; pages should continue calling service functions when real endpoints are introduced.
+
+The planned service boundary is:
+
+| Service | Frontend responsibility now | Backend replacement later |
+| --- | --- | --- |
+| `authService` | Form validation and preview states | Registration, login, reset and email verification |
+| `membershipService` | Plan comparison and membership-card preview | Membership records, status and activation |
+| `savingsService` | Goal, contribution and payment-state UI | Paystack verification, ledger and receipts |
+| `tripService` | Trip planner, traveller and status UI | Trip, traveller and itinerary persistence |
+| `tourService` | Catalogue, filters and booking request UI | Availability, eligibility and booking records |
+| `contentService` | Events, products, destinations and states | Editorial/content APIs and media |
+| `adminService` | Coordinator/Auditor/National preview screens | Role enforcement, reports and audit logs |
+
+No Paystack secret key, authentication secret or production token belongs in this frontend.
+
+## Frontend completion boundary
+
+The screens, navigation, forms, mock interactions, empty/loading-style messaging, responsive layouts and backend replacement seams are now represented. Backend work is still required for identity, permissions, persistence, payment verification, ledger truth, QR token security, notifications, reports and all authoritative financial calculations.

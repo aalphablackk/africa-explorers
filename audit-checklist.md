@@ -60,3 +60,34 @@ Administration and runtime: `/admin`, `/manus-routes.json`.
 - Add real authentication, member onboarding, coordinator/auditor workflows, Paystack checkout/webhook verification, idempotency, ledger reconciliation, notifications and payment receipts.
 - Implement secure QR token generation, public-profile visibility controls, revocation/regeneration and audit logging.
 - Confirm financial custody, withdrawal, transfer and postponement rules before exposing them in product copy or calculations.
+
+
+## Latest frontend scope completed
+
+- Added public membership comparison with Platform, Direct Platinum and Platform-to-Platinum pricing, including the ₦16,000 cumulative total when Platform is followed by an upgrade.
+- Added public events and Made-in-State product catalogue previews with filters/listing cards and demonstration labels.
+- Added public tour catalogue, tour detail and booking-request preview screens.
+- Added forgot-password, reset-password and email-verification screens with frontend-only success states.
+- Added dashboard membership details, trip planner/detail, family travellers, booking records, Platinum benefits, transaction history and account settings screens.
+- Added separate Coordinator and Auditor state-administration previews and preserved the national administration preview.
+- Added `src/services/mockServices.ts` so new fixture content is separated from UI components and can be replaced with API services later.
+- Added route-manifest entries for all new public, dashboard, auth-support and administration screens.
+- Updated FCT local-administration wording to use six Area Councils rather than state LGAs.
+
+## Latest QA executed
+
+- `npm run build` passed after the expanded frontend additions.
+- `git diff --check` passed.
+- `public/manus-routes.json` is valid JSON and contains 36 declared route definitions.
+- The existing 37-state/FCT source assertion remains valid.
+
+## Remaining backend-owned work
+
+- Replace `mockServices` with authenticated Django REST API services and environment-based API configuration.
+- Add real registration, login, password reset, email verification and membership activation.
+- Add Paystack initialization, server-side verification, idempotent webhooks, receipts and reconciliation.
+- Add authoritative savings ledger, third-party contributor attribution, transfer/postponement approval and financial calculations.
+- Add persisted trips, travellers, itineraries, bookings, events, products and content workflows.
+- Enforce Coordinator, Auditor and National administrator permissions server-side.
+- Add QR token generation, validation, visibility enforcement, revocation/regeneration and audit logging.
+- Confirm Platinum benefits, Jolly Money rules, provider relationships and organised-tour eligibility before treating mock cards as live policy.

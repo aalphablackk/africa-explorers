@@ -66,3 +66,22 @@ Every state and FCT community page uses the same reference structure: History, G
 
 ## Future backend boundary
 The frontend is prepared conceptually for Django REST Framework, PostgreSQL, Cloudinary and a shared Paystack integration service with separate membership and savings workflows. Implementing authentication, coordinator/auditor workflows, payment processing, webhook verification, reconciliation, notifications, token security and production data remains future backend work.
+
+
+## Expanded frontend completion requirements
+
+Before backend integration, the frontend should provide complete public, account and administration journeys using local fixtures. This includes the public website, state directory and reusable state details, membership comparison, events, Made-in-State products, tour catalogue and booking request UI; authentication/support forms; member dashboard pages for membership, profile/card/QR, savings, trips, family travellers, tours, bookings, benefits, transactions and settings; and separate Coordinator, Auditor and National administration previews.
+
+All fixture-backed pages must expose clear loading, empty, unavailable, pending, success and error-style states where those states matter. Preview actions must state when no request, payment, account change or financial update has actually occurred.
+
+## Frontend service boundary
+
+Keep fixture data separate from UI components through service functions. The current offline seam is `src/services/mockServices.ts`. Future services should be replaceable with Django REST API calls for authentication, membership, savings, payments, trips, tours, content and administration. API base URLs belong in environment configuration. Paystack secret keys and all other secrets must remain out of frontend code.
+
+## Expanded route groups
+
+Public additions are `/membership`, `/events`, `/products`, `/tours` and `/tours/:id`. Account-support additions are `/forgot-password`, `/reset-password` and `/verify-email`. Member additions include `/dashboard/membership`, `/dashboard/savings/contribute`, `/dashboard/trips`, `/dashboard/trips/new`, `/dashboard/trips/:id`, `/dashboard/family`, `/dashboard/bookings`, `/dashboard/benefits`, `/dashboard/transactions` and `/dashboard/settings`. Administration includes `/state-admin`. FCT local administration is represented by six Area Councils, not state LGAs.
+
+## Explicit non-goals before backend integration
+
+The frontend must not claim that a user is authenticated, a membership is activated, a payment succeeded, a savings balance changed, a QR token is valid, a permission was granted, a trip was persisted, a booking was confirmed or a deduction was calculated. Those outcomes require backend truth.
