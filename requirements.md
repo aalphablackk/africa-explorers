@@ -34,7 +34,7 @@ Every state and FCT community page uses the same reference structure: History, G
 ## Paystack and financial-record boundaries
 - Paystack is the intended payment provider for both membership payments and savings contributions, but they remain separate transaction categories with separate business records.
 - A membership payment activates or upgrades membership only after server-side verification. A savings payment becomes a completed contribution only after server-side verification and ledger posting.
-- The frontend may show checkout-ready, pending, approved and rejected states, but it must not open a live checkout, request card details, claim a verified payment or calculate a trusted balance from user input.
+- The frontend may show checkout-ready, pending, verified and rejected states based on backend payment verification, but it must not open a live checkout, request card details, claim a verified payment or calculate a trusted balance from user input.
 - Savings custody, withdrawals, transfers, postponements, deductions and settlement arrangements are not approved frontend rules. The client has confirmed that savings are not withdrawable, that transferring savings costs the original owner 20% and that postponing a trip costs 10% (remainder travel-only). The calculation base, who receives the deductions, the net credit and the accounting remain open (DEC-006, DEC-007), and legal review is outstanding, so the frontend must not calculate or display deductions as final.
 - The backend must use idempotent webhook handling, Paystack references, reconciliation records and ledger-derived balances.
 
