@@ -3,3 +3,18 @@ dist
 .vite
 *.log
 .DS_Store
+
+# Firebase local cache and logs
+.firebase/
+firebase-debug.log*
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.local
+
+# Editor and OS files
+.idea/
+.vscode/
+Thumbs.db
