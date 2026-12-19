@@ -13,8 +13,8 @@ Administration and runtime: `/admin`, `/manus-routes.json`.
 ## Refinements completed
 
 - Preserved the existing React + TypeScript + Vite + Tailwind project, route structure, photography, editorial typography, animation language and responsive layouts.
-- Added the exact annual membership plans: Basic at ₦6,000/year and Platinum at ₦13,000/year.
-- Limited stated Basic benefits to membership card, member webpage/profile, mobile updates and adventure savings account. Platinum states all Basic benefits, organised-tour eligibility and that additional benefits remain pending confirmation; no unconfirmed benefits were invented.
+- Added the exact annual membership plans: Platform at ₦6,000/year, Direct Platinum at ₦13,000/year and Platform-to-Platinum upgrade at ₦10,000 additional.
+- Limited stated Platform benefits to membership card, member webpage/profile, mobile updates and adventure savings account. Direct Platinum states all Platform benefits, organised-tour eligibility and that additional benefits remain pending confirmation; the Platform-to-Platinum upgrade is ₦10,000 additional and no unconfirmed benefits were invented.
 - Clarified that membership is paid once yearly and that everyone, including the founder, pays to enrol. Join and dashboard flows remain frontend-only simulations.
 - Kept exactly 37 state/FCT communities and added explicit State Coordinator and State Auditor role placeholders to community and admin surfaces without inventing names, contacts or permissions.
 - Replaced unsupported homepage explorer/trip metrics and invented testimonial copy with a truthful 37-community explanation and neutral destination/savings cards.
@@ -24,6 +24,7 @@ Administration and runtime: `/admin`, `/manus-routes.json`.
 - Added distinct payment lanes for membership fees, savings contributions and tour payments, with State Auditor review language and pending, approved and rejected demo statuses.
 - Clarified personal versus family savings ownership: the enrolling member owns/manages the family goal and fronts arrangements for family members. No separate family account or withdrawal rule was invented.
 - Preserved member-selected destination discovery and the existing destination routes.
+- Added the consistent `Explore {state}` community-page title and 11-part state reference structure across all 37 state/FCT routes, using existing verified tourism content only and explicit verification placeholders for historical, population, government, representative and LGA records.
 - Kept the four-image story carousel with local Nigerian imagery, matching captions, manual indicators and reduced-motion-safe behavior.
 
 ## Intentional prototype limitations

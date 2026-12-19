@@ -14,11 +14,14 @@ Africa Explorers is a Nigerian tourism, membership, community and travel-savings
 - Member area: `/dashboard`, `/dashboard/profile`, `/dashboard/savings`, `/dashboard/tours`, `/dashboard/past-tours`, `/dashboard/community`.
 - Admin: `/admin`.
 
+## State community page structure
+Every state and FCT community page uses the same reference structure: History, Geography, Population, People and Culture, Tourism, Past Administrations, Executive Arm, Legislative Arm, Judiciary Arm, Federal Administration and Local Government Administration. Existing verified state descriptions, attractions and local imagery may be shown; historical, population, political, representative and LGA information remains a clearly marked verification placeholder until reliable sources and verification dates are available.
+
 ## Confirmed business rules
 - There are 37 communities: Nigeria’s 36 states plus the FCT.
 - Every member belongs to one state community and has a unique state-based membership code.
-- **Basic membership costs ₦6,000 per year.** Confirmed benefits are a membership card, member webpage/profile, mobile updates and an adventure savings account.
-- **Platinum membership costs ₦13,000 per year.** It includes all Basic benefits, eligibility for organised tours and additional benefits whose details remain pending confirmation.
+- **Platform membership costs ₦6,000 per year.** Confirmed benefits are a membership card, member webpage/profile, mobile updates and an adventure savings account.
+- **Direct Platinum membership costs ₦13,000 per year.** It includes all Platform benefits, eligibility for organised tours and additional benefits whose details remain pending confirmation. A Platform-to-Platinum upgrade costs ₦10,000 additional.
 - Membership is paid once yearly. Everyone, including the founder, pays to enrol.
 - Organised tours are restricted to Platinum members. Members may choose their own destinations through destination discovery and personal travel planning.
 - Each community has a State Coordinator and State Auditor role structure. Personnel, contact details and exact permissions are not yet confirmed and must not be invented in the frontend.
