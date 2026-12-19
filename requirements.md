@@ -42,7 +42,7 @@ Every state and FCT community page uses the same reference structure: History, G
 - Activated members are intended to receive a unique QR code containing an opaque, non-guessable profile URL or token; the QR must not contain personal information directly.
 - The member dashboard and digital card should provide QR display, download and profile sharing. The public profile route should show only approved fields and a clear unavailable state for revoked, inactive or invalid tokens.
 - Public profiles must not expose email, phone, address, passwords, savings balance, contribution history, bank information, family/private travel information or identity documents by default.
-- The current branch includes an illustrative QR/profile preview only; token generation, validation, visibility controls, revocation and audit logging remain backend work.
+- The current prototype includes an illustrative QR/profile preview only; token generation, validation, visibility controls, revocation and audit logging remain backend work.
 
 ## Demonstration-data rules
 - Sample tour cards, dates, prices, availability labels and past-tour financial history must be visibly identified as demonstration, proposed or to be confirmed.
