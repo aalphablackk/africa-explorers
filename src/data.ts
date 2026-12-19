@@ -74,7 +74,7 @@ const stateNames = [
   ['jigawa', 'Jigawa', 'Jigawa Explorers', 'JI', 175, 'North West'],
   ['kaduna', 'Kaduna', 'Kaduna Explorers', 'KD', 431, 'North West'],
   ['kano', 'Kano', 'Kano Explorers', 'KN', 748, 'North West'],
-  ['kastina', 'Katsina', 'Katsina Explorers', 'KT', 212, 'North West'],
+  ['katsina', 'Katsina', 'Katsina Explorers', 'KT', 212, 'North West'],
   ['kebbi', 'Kebbi', 'Kebbi Explorers', 'KB', 139, 'North West'],
   ['kogi', 'Kogi', 'Kogi Explorers', 'KG', 307, 'North Central'],
   ['kwara', 'Kwara', 'Kwara Explorers', 'KW', 389, 'North Central'],
