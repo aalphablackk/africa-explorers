@@ -6,8 +6,20 @@
 - `react-router-dom` route map for public, community, dashboard and admin views.
 - Local mock data modules provide states, destinations, members, tours, savings and announcements.
 - Shared layout primitives: public header/footer, dashboard shell, admin shell, section headings, cards, buttons and badges.
-- Frontend state only: search/filter state, tabs, form submission banners, simulated login and demo edit mode.
+- Frontend state only: search/filter state, tabs, form submission banners, simulated login, demo edit mode, Paystack checkout states and QR/profile preview states.
 - `public/manus-routes.json` lists all routable pages and dynamic templates.
+
+
+## Updated integration boundaries
+
+### Paystack
+Paystack is the intended gateway for membership payments and savings contributions. The frontend deliberately presents two separate lanes: membership payment/upgrade and savings contribution. Both are checkout-ready demonstrations only. A future shared payment service should create category-specific transactions, redirect to Paystack, verify the result server-side, reject duplicate webhook processing and write separate membership or savings records. Payment status must remain distinct from savings ledger balance and from tour payments.
+
+### QR member identity
+The dashboard and digital membership card are designed to display an opaque QR-linked profile identity. The current QR is a deterministic illustrative visual, not a live scannable identity. Production QR tokens must be non-guessable, validated server-side, revocable, privacy-scoped and logged. The public profile route should expose approved fields only and never expose savings or private contact information.
+
+### Backend handover boundary
+The frontend does not own payment custody, webhook verification, financial reconciliation, account permissions, profile-token security or withdrawal policy. Those decisions belong to the Django REST Framework/PostgreSQL backend and require confirmed financial, legal and organisational rules before implementation.
 
 ## Design exploration
 1. Coastal editorial journal — a sea-and-sand travel magazine with soft serif headlines and documentary photography (0.07).

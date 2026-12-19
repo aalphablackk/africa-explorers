@@ -26,11 +26,16 @@ Administration and runtime: `/admin`, `/manus-routes.json`.
 - Preserved member-selected destination discovery and the existing destination routes.
 - Added the consistent `Explore {state}` community-page title and 11-part state reference structure across all 37 state/FCT routes, using existing verified tourism content only and explicit verification placeholders for historical, population, government, representative and LGA records.
 - Kept the four-image story carousel with local Nigerian imagery, matching captions, manual indicators and reduced-motion-safe behavior.
+- Added a Paystack-ready membership checkout preview and a separate Paystack-ready savings contribution preview. Both are visibly frontend demonstrations and do not collect money or card details.
+- Added a member dashboard QR identity panel with profile link, print/download affordance and explicit demo-token labelling.
+- Added a privacy-safe public member profile route at `/member/:token` with approved-field examples and a clear backend-validation boundary.
+- Added handover documentation covering the payment, ledger, QR-token, privacy and backend ownership decisions.
 
 ## Intentional prototype limitations
 
-- No real authentication, account recovery, database, banking, payment gateway or transaction processing.
-- Membership application and payment submission are simulated only.
+- No real authentication, account recovery, database, custody, banking or transaction processing.
+- Paystack is represented as an intended future gateway; membership and savings payment panels are simulated only.
+- QR visuals and `/member/:token` use illustrative demo identity data; no production token generation, validation, revocation or visibility controls exist.
 - Contact email, telephone details and organisation locations remain marked as unconfirmed/demo information.
 - State-specific tourism content and photography are confirmed only for Osun, Oyo, Lagos, Ekiti and Cross River; other state profiles remain clearly marked placeholders.
 - Dashboard, admin, membership, member records, counts, tours and savings records are local illustrative data.
@@ -40,8 +45,9 @@ Administration and runtime: `/admin`, `/manus-routes.json`.
 
 - `npm run build` passed: TypeScript compilation and Vite production build completed successfully.
 - `git diff --check` passed with no whitespace errors.
-- HTTP smoke checks returned 200 for all 17 known concrete routes, including dynamic examples and `/manus-routes.json`.
-- Route-manifest assertion passed for all 16 declared route definitions, including `/destinations/:slug` and `/explorers/:state` templates.
+- Production build passed after the Paystack/QR frontend additions.
+- HTTP smoke checks returned 200 for all 17 checked URLs, including dynamic examples, the public member profile example and `/manus-routes.json`.
+- Route-manifest assertion passed for all 16 declared route definitions, including `/destinations/:slug`, `/explorers/:state` and `/member/:token` templates.
 - Source data assertion confirmed 37 state/FCT entries.
 - Local image-reference check confirmed all 5 referenced `/public/images` assets exist.
 - Earlier responsive screenshot review covered desktop and mobile layouts, including the About story opening. Fresh screenshot capture and browser console inspection were not available in this refinement pass; interactive behavior was checked through source and route behavior.
@@ -51,4 +57,6 @@ Administration and runtime: `/admin`, `/manus-routes.json`.
 - Confirm Platinum benefits beyond organised-tour eligibility.
 - Confirm payment instructions, fee collection, State Auditor permissions, approval rules and any refund/transfer/withdrawal policy.
 - Replace mock data with Django REST Framework/PostgreSQL models and Cloudinary-backed media.
-- Add real authentication, member onboarding, coordinator/auditor workflows, notifications and payment reconciliation.
+- Add real authentication, member onboarding, coordinator/auditor workflows, Paystack checkout/webhook verification, idempotency, ledger reconciliation, notifications and payment receipts.
+- Implement secure QR token generation, public-profile visibility controls, revocation/regeneration and audit logging.
+- Confirm financial custody, withdrawal, transfer and postponement rules before exposing them in product copy or calculations.

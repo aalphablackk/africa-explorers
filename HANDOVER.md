@@ -1,0 +1,89 @@
+# Africa Explorers — Frontend Handover
+
+## Handover status
+
+This handover describes the frontend implementation on branch `feature/state-community-pages`, currently submitted in pull request [#1](https://github.com/aalphablackk/africa-explorers/pull/1). The branch preserves the existing React + TypeScript + Vite + Tailwind architecture and extends it with the requested state-community, Paystack and QR-profile frontend surfaces.
+
+The application remains a frontend prototype. No production backend, live payment, authentication, ledger, account custody or real member identity has been implemented.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open the Vite URL shown in the terminal. For a production check:
+
+```bash
+npm run build
+git diff --check
+```
+
+## Implemented frontend scope
+
+### State communities
+
+All 36 states and FCT Abuja are represented in `src/data.ts`. Each `/explorers/:state` page uses the same 11-part reference structure: History, Geography, Population, People and Culture, Tourism, Past Administrations, Executive Arm, Legislative Arm, Judiciary Arm, Federal Administration and Local Government Administration. Verified demonstration tourism content is limited to the approved state profiles; unverified content is labelled as requiring verification.
+
+### Membership and payment preparation
+
+The join confirmation state includes a Paystack-ready membership payment preview. The savings dashboard includes a separate Paystack-ready contribution preview. These controls only transition local UI state to “Pending verification”; they do not open Paystack, collect card details, create a transaction or activate membership.
+
+The intended backend contract is:
+
+1. Create a category-specific pending transaction.
+2. Send the user to Paystack checkout.
+3. Verify the Paystack reference server-side.
+4. Process webhooks idempotently.
+5. Activate/upgrade membership, or post a verified savings contribution to the savings ledger.
+6. Reconcile the provider record, internal transaction and ledger entry.
+
+Membership payments, savings contributions and tour payments must remain separate records even when they share one Paystack integration service.
+
+### QR member identity
+
+The member dashboard profile includes a QR/share card and a public profile link. The public route is `/member/:token`. The current branch uses a deterministic illustrative QR visual and a demo profile token so the experience can be reviewed without pretending that a real member identity exists.
+
+Production requirements:
+
+- Generate a unique, opaque, non-guessable token after membership activation.
+- Encode only the public profile URL/token, never personal information.
+- Validate active membership, token status and visibility server-side.
+- Allow authorised revocation/regeneration and log sensitive changes.
+- Exclude email, phone, address, passwords, savings balances, contribution history, bank details, private family/travel information and identity documents by default.
+- Provide an unavailable/inactive profile state for invalid or revoked tokens.
+
+## Files changed for this scope
+
+- `src/App.tsx` — Paystack preview states, payment-status badges, QR visual, dashboard QR card and `/member/:token` public profile route.
+- `public/manus-routes.json` — public member profile route registration.
+- `requirements.md` — updated Paystack, ledger, QR, privacy and backend-boundary requirements.
+- `architecture.md` — integration and handover architecture decisions.
+- `audit-checklist.md` — completed frontend additions, limitations and outstanding backend work.
+- `HANDOVER.md` — this implementation and backend handover guide.
+
+## Data and content rules
+
+All member, savings, tour, date, price, availability and administrative records remain illustrative. Do not promote demo values to production content. Population, government, representative and LGA content must retain source/year verification requirements. The proposed savings non-withdrawal, transfer-loss and postponement-loss rules from the brief are not implemented because financial custody and policy approval are still outstanding.
+
+## Backend handoff checklist
+
+- [ ] Confirm Django REST Framework and PostgreSQL entity/schema design.
+- [ ] Confirm Paystack account, transaction categories, callback/webhook strategy and settlement arrangement.
+- [ ] Implement server-side payment verification and idempotent webhook processing.
+- [ ] Separate `PaymentTransaction`, `Membership`, `SavingsContribution` and `SavingsLedgerEntry` records.
+- [ ] Calculate savings balances only from verified ledger entries.
+- [ ] Confirm State Coordinator and State Auditor permissions and approval workflows.
+- [ ] Implement authentication, member onboarding, receipts, notifications and audit logs.
+- [ ] Implement secure QR token generation, validation, visibility controls and revocation.
+- [ ] Confirm legal/financial rules for custody, withdrawals, transfers, postponements and refunds before exposing them in UI.
+- [ ] Replace local mock data with API responses and Cloudinary-backed media.
+- [ ] Add end-to-end payment, privacy, permission and responsive QA.
+
+## Verification completed
+
+- `npm run build` passed after the frontend additions.
+- `git diff --check` passed.
+- Existing route structure, design system, photography, animations and responsive layout direction were preserved.
+- The branch remains separate from `main` and is ready for review through PR #1.
