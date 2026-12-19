@@ -91,3 +91,18 @@ Administration and runtime: `/admin`, `/manus-routes.json`.
 - Enforce Coordinator, Auditor and National administrator permissions server-side.
 - Add QR token generation, validation, visibility enforcement, revocation/regeneration and audit logging.
 - Confirm Platinum benefits, Jolly Money rules, provider relationships and organised-tour eligibility before treating mock cards as live policy.
+
+
+## Final frontend hardening pass
+
+The audit findings were addressed without changing the visual direction. Login no longer redirects or implies a real session; it now reports that the submitted form is a demo-only state. QR regeneration now has a visible local preview response while explicitly deferring token regeneration to the backend. Invalid community slugs now render a not-found state instead of silently showing Osun. Katsina now uses the canonical `katsina` slug. Community announcements are marked proposed/demo content.
+
+Package dependencies are pinned to the versions used by the successful build rather than `latest`. A repeatable `npm test` command now validates the route manifest, the 37 state/FCT fixture entries and the canonical Katsina slug through `scripts/check-fixtures.mjs`.
+
+## Hardening QA executed
+
+- `npm test` passed: 37 state/FCT entries and 36 route definitions validated.
+- `npm run build` passed after the hardening changes.
+- `git diff --check` passed.
+- Existing HTTP route smoke checks remain valid for the 36 declared routes; invalid-state rendering is now handled in the application rather than falling back to Osun.
+- No real authentication, payment, QR token regeneration or backend permission was introduced by this pass.

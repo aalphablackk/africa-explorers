@@ -6,7 +6,7 @@
 - `react-router-dom` route map for public, community, dashboard and admin views.
 - Local mock data modules provide states, destinations, members, tours, savings and announcements.
 - Shared layout primitives: public header/footer, dashboard shell, admin shell, section headings, cards, buttons and badges.
-- Frontend state only: search/filter state, tabs, form submission banners, simulated login, demo edit mode, Paystack checkout states and QR/profile preview states.
+- Frontend state only: search/filter state, tabs, form submission banners, non-authenticated demo form states, demo edit mode, Paystack checkout states and QR/profile preview states.
 - `public/manus-routes.json` lists all routable pages and dynamic templates.
 
 
@@ -93,3 +93,9 @@ Page components should call service functions and render loading, empty, error a
 ### State content rule
 
 The reusable state page remains a content-safe template. FCT uses its six Area Councils in the local-administration section rather than presenting FCT as a state with LGAs. State-specific population, history, political office-holder, representative and LGA/Area Council facts remain source-verification work.
+
+## Hardening decisions
+
+Prototype forms are deliberately non-navigating when their outcome would imply backend authority. Login, payment, contribution, booking and account-support forms can show local preview states, but their copy must identify that no server-side result occurred. Error states are rendered at the route boundary for invalid community identifiers so an unknown state cannot inherit another state's content.
+
+QR controls are UI affordances only until the backend supplies opaque tokens and revocation endpoints. The local QR refresh acknowledgement exists to prove the interaction is wired without pretending to rotate a production credential. `scripts/check-fixtures.mjs` provides a small deterministic guardrail for fixture count, route metadata and canonical identifiers; it complements, rather than replaces, browser and integration tests.

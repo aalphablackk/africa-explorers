@@ -116,3 +116,12 @@ No Paystack secret key, authentication secret or production token belongs in thi
 ## Frontend completion boundary
 
 The screens, navigation, forms, mock interactions, empty/loading-style messaging, responsive layouts and backend replacement seams are now represented. Backend work is still required for identity, permissions, persistence, payment verification, ledger truth, QR token security, notifications, reports and all authoritative financial calculations.
+
+
+## Final hardening pass
+
+The final acceptance pass corrected several prototype hazards. The login form no longer automatically navigates to the dashboard or suggests that a session exists. It only displays a demo-submission notice. The QR regeneration control now provides a visible local refresh acknowledgement, but still states that secure token generation, revocation and persistence require backend implementation. Invalid state URLs render an explicit not-found state, and the Katsina fixture uses the canonical `katsina` slug.
+
+Dependencies are pinned in `package.json` and `package-lock.json` to the versions used by the verified build. The repository now includes `scripts/check-fixtures.mjs`, exposed as `npm test`, for deterministic checks of the route manifest, 37 state/FCT entries and canonical fixture identifiers.
+
+These changes improve prototype clarity only. They do not create authentication, persistence, payment processing, QR security or authority over state administration.

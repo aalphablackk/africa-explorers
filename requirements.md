@@ -85,3 +85,10 @@ Public additions are `/membership`, `/events`, `/products`, `/tours` and `/tours
 ## Explicit non-goals before backend integration
 
 The frontend must not claim that a user is authenticated, a membership is activated, a payment succeeded, a savings balance changed, a QR token is valid, a permission was granted, a trip was persisted, a booking was confirmed or a deduction was calculated. Those outcomes require backend truth.
+
+
+## Hardening requirements
+
+The login preview must never automatically create a session or redirect as though authentication succeeded. QR regeneration may expose a local visual acknowledgement for usability testing, but production token generation, revocation and persistence remain backend-owned. Invalid state identifiers must show a not-found state rather than silently substituting another community. Fixture identifiers should use canonical slugs, including `katsina`.
+
+The project should keep deterministic dependency versions and provide a repeatable `npm test` command for fixture and route-manifest checks. These checks do not replace browser, accessibility, API, payment or permission testing.
