@@ -65,16 +65,19 @@ Production requirements:
 
 ## Data and content rules
 
-All member, savings, tour, date, price, availability and administrative records remain illustrative. Do not promote demo values to production content. Population, government, representative and LGA content must retain source/year verification requirements. The proposed savings non-withdrawal, transfer-loss and postponement-loss rules from the brief are not implemented because financial custody and policy approval are still outstanding.
+All member, savings, tour, date, price, availability and administrative records remain illustrative. Do not promote demo values to production content. Population, government, representative and LGA content must retain source/year verification requirements. The client has confirmed that savings are non-withdrawable, that transfers cost the original owner 20% and that postponements cost 10% (remainder travel-only). These rules are not implemented or calculated in the frontend because the calculation base, who receives the deductions, the accounting treatment, financial custody and legal review are still outstanding (see docs/open-questions.md: DEC-003, DEC-006, DEC-007).
 
 ## Backend handoff checklist
+
+- [ ] Confirm the membership renewal cycle, expiry and grace period (DEC-002).
+- [ ] Confirm whether all organised tours are Platinum-only.
 
 - [ ] Confirm Django REST Framework and PostgreSQL entity/schema design.
 - [ ] Confirm Paystack account, transaction categories, callback/webhook strategy and settlement arrangement.
 - [ ] Implement server-side payment verification and idempotent webhook processing.
 - [ ] Separate `PaymentTransaction`, `Membership`, `SavingsContribution` and `SavingsLedgerEntry` records.
 - [ ] Calculate savings balances only from verified ledger entries.
-- [ ] Confirm State Coordinator and State Auditor permissions and approval workflows.
+- [ ] Confirm State Coordinator and State Auditor permissions. Auditors monitor records, flag discrepancies and generate reports; they do not approve each membership payment (DEC-009).
 - [ ] Implement authentication, member onboarding, receipts, notifications and audit logs.
 - [ ] Implement secure QR token generation, validation, visibility controls and revocation.
 - [ ] Confirm legal/financial rules for custody, withdrawals, transfers, postponements and refunds before exposing them in UI.

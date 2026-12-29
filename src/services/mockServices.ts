@@ -63,7 +63,54 @@ export const mockBookings: MockBooking[] = [
   { id: 'booking-02', tour: 'The Osun Waterfall Weekend', date: '24–25 Apr 2027', status: 'Draft', amount: '₦98,000 proposed', image: images.osun },
 ]
 
+export type TripDraft = { title: string; destinationSlug: string; date: string; travellers: number; budgetNaira?: number }
+export type DemoTraveller = { id: string; name: string; relationship: string }
+export type ContributionDraft = { goal: string; amountNaira: number }
+export interface ExplorerDemoService {
+  getTrips(): MockTrip[]
+  createTrip(draft: TripDraft): MockTrip
+  getBookings(): MockBooking[]
+  requestBooking(tourId: string, travellers: number): MockBooking
+  getTravellers(): DemoTraveller[]
+  addTraveller(name: string, relationship: string): DemoTraveller
+  previewContribution(draft: ContributionDraft): { status: 'pending'; amountNaira: number }
+}
+// Session-memory fixtures only. No credentials, personal records or financial writes are persisted.
+const travellers: DemoTraveller[] = []
+let nextId = 1
+function positiveInteger(value: number) {
+  if (!Number.isSafeInteger(value) || value <= 0) throw new Error('Enter a positive whole number.')
+}
 export const mockServices = {
+  createTrip(draft: TripDraft): MockTrip {
+    positiveInteger(draft.travellers)
+    if (draft.budgetNaira !== undefined) positiveInteger(draft.budgetNaira)
+    const destination = destinations.find(item => item.slug === draft.destinationSlug)
+    if (!destination || !draft.title.trim() || !draft.date.trim()) throw new Error('Complete the trip details.')
+    const trip: MockTrip = { id: 'demo-trip-' + nextId++, title: draft.title.trim(), destination: destination.name, state: destination.state, date: draft.date.trim(), status: 'Planning', budget: draft.budgetNaira === undefined ? 'Not specified' : '₦' + draft.budgetNaira.toLocaleString('en-NG') + ' proposed', travellers: draft.travellers, image: destination.image }
+    mockTrips.push(trip)
+    return trip
+  },
+  requestBooking(tourId: string, count: number): MockBooking {
+    positiveInteger(count)
+    const tour = tours.find(item => item.id === tourId)
+    if (!tour) throw new Error('Tour not found.')
+    const booking: MockBooking = { id: 'demo-booking-' + nextId++, tour: tour.title, date: tour.date, status: 'Draft', amount: 'Price subject to confirmation', image: tour.image ?? images.hero }
+    mockBookings.push(booking)
+    return booking
+  },
+  getTravellers: () => [...travellers],
+  addTraveller(name: string, relationship: string): DemoTraveller {
+    if (!name.trim() || !relationship.trim()) throw new Error('Complete both fields.')
+    const traveller = { id: 'demo-traveller-' + nextId++, name: name.trim(), relationship: relationship.trim() }
+    travellers.push(traveller)
+    return traveller
+  },
+  previewContribution(draft: ContributionDraft): { status: 'pending'; amountNaira: number } {
+    positiveInteger(draft.amountNaira)
+    if (!draft.goal.trim()) throw new Error('Choose a goal.')
+    return { status: 'pending', amountNaira: draft.amountNaira }
+  },
   getEvents: () => mockEvents,
   getProducts: () => mockProducts,
   getTrips: () => mockTrips,
@@ -71,4 +118,4 @@ export const mockServices = {
   getStates: () => states,
   getDestinations: () => destinations,
   getTours: () => tours,
-}
+} satisfies ExplorerDemoService & Record<string, unknown>

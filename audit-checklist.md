@@ -106,3 +106,15 @@ Package dependencies are pinned to the versions used by the successful build rat
 - `git diff --check` passed.
 - Existing HTTP route smoke checks remain valid for the 36 declared routes; invalid-state rendering is now handled in the application rather than falling back to Osun.
 - No real authentication, payment, QR token regeneration or backend permission was introduced by this pass.
+
+
+## Alignment with client clarifications (19 December 2026)
+
+The following earlier statements are superseded by docs/open-questions.md:
+
+- "Annual" pricing (₦6,000/year, ₦13,000/year) and "paid once yearly": the renewal cycle is open (DEC-002). Fees are ₦6,000, ₦13,000 and ₦10,000 additional for the upgrade.
+- "Organised tours explicitly Platinum-only": whether all organised tours are Platinum-only is open.
+- "State Auditor review language and pending, approved and rejected demo statuses": Auditors monitor, flag discrepancies and generate reports; they do not approve each membership payment (DEC-009). Statuses now come from backend verification (pending, verified, rejected).
+- Transfer (20%) and postponement (10%) losses are confirmed by the client; calculation and accounting remain open (DEC-006, DEC-007) and are not implemented in the frontend.
+
+Outstanding: confirm renewal cycle, organised-tour eligibility, Auditor permissions and the deduction accounting.
