@@ -34,3 +34,6 @@ The existing mockServices module has typed synchronous demo methods for trip dra
 | Admin | /api/v1/admin/reports/, discrepancies/ (role and state scoped) |
 
 Standard errors: field validation 400, unauthenticated 401, forbidden 403, unknown record 404, conflict 409, rate limit 429, transient service failure 503. Payment status and balances are authoritative only from the server. Unresolved rules remain in open-questions.md.
+
+## Revised community branch
+Use branch feat/revised-community-structure for the updated frontend. See REVISED_COMMUNITY_FRONTEND.md and scripts/review-smoke.mjs. New account preview is separate from the paid sample, and profile completion and payment are independent. No real payments or authentication; use fictional inputs. Town fixtures are starter data only. Prior checklist for paid sample remains applicable.

@@ -93,3 +93,10 @@ This document separates client-confirmed statements from unresolved decisions. U
 ## D. Change control
 
 For each material change, record date, confirming source/person, previous rule, new rule, affected documents/modules and implementation impact.
+
+## E. Revised public architecture (2027-01-02)
+- Confirmed: About Us, Contact Us, Join Our Club (37 choices), Meet Our Club Members (37 choices), Explore Nigeria (37 choices → towns). Prospect account access without payment; additional profile information may be filled before or after payment.
+- Four savings interests are captured during initial registration, not proof of activation.
+- Previous price decision DEC-001 must be reconciled against the newer ₦30,000 annual / $25 document before changing active pricing. Do not assume existing financial features have been removed.
+- Confirm whether multiple community memberships are allowed, complete town data coverage and publication owner, benefits eligibility and registration/verification requirements.
+- See REVISED_COMMUNITY_FRONTEND.md.

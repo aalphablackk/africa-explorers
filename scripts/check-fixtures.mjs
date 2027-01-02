@@ -20,3 +20,15 @@ if (!source.includes("['katsina', 'Katsina'")) throw new Error('Katsina slug is 
 if (source.includes("['kastina', 'Katsina'")) throw new Error('Misspelled Katsina slug remains')
 
 console.log(`Frontend fixture checks passed: ${count} state/FCT entries, ${manifest.routes.length} routes.`)
+
+const routes = fs.readFileSync('src/App.tsx','utf8')
+for (const route of ['/join/:state','/members','/members/:state','/members/:state/:code','/explore','/explore/:state','/explore/:state/:town']) {
+  if (!manifest.routes.some(r=>r.path===route) || !routes.includes('path="'+route+'"')) throw new Error('Missing route: '+route)
+}
+const community = fs.readFileSync('src/communityData.ts','utf8')
+for (const match of source.slice(start,end).matchAll(/\['([^']+)',/g)) {
+  const slug = match[1]
+  if (!new RegExp("(?:^|[,\\n])\\s*['\"]?"+slug+"['\"]?\\s*:",'m').test(community)) throw new Error('No town seed for '+slug)
+}
+for (const label of ['Private Vacation Account','Group Trip Account','VIP Love Trip Account','VIP Event Trip Account']) if(!community.includes(label)) throw new Error('Missing savings interest '+label)
+console.log('Revised routes, 37 town seeds and four savings interest categories passed.')

@@ -23,3 +23,6 @@ Start only after frontend verification and approval. Django REST Framework + Pos
 | B17 | Production readiness | Staging acceptance, backups, monitoring, sign-off |
 
 No live money handling until legal/compliance, custody and provider requirements are approved. No merge or deployment without approval. Follow open-questions.md and roadmap-and-acceptance.md.
+
+## Revised frontend inputs — 2027-01-02
+B02: create an authenticated prospect account independently of membership payment; profile completion is not a payment gate. B03–B04: state-scoped town/district directory, public member biographies (opt-in), content ownership, pagination and state/town filtering. B05–B07: pricing and renewal conflict resolved before live checkout; card/benefit entitlements derive from verified payment, not client state. B09: four savings interests do not create a virtual account; product/provider eligibility remains open. B11–B12: unpaid user can create permitted planning drafts and express tour interest; entitlement and booking confirmation under approved server rules. See REVISED_COMMUNITY_FRONTEND.md.
