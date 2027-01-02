@@ -171,6 +171,10 @@
     {
       "path": "/explore/:state/:town",
       "title": "Town exploration"
+    },
+    {
+      "path": "/explore/:state/:town/:place",
+      "title": "Explore a place"
     }
   ]
 }

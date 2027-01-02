@@ -37,3 +37,5 @@ Standard errors: field validation 400, unauthenticated 401, forbidden 403, unkno
 
 ## Revised community branch
 Use branch feat/revised-community-structure for the updated frontend. See REVISED_COMMUNITY_FRONTEND.md and scripts/review-smoke.mjs. New account preview is separate from the paid sample, and profile completion and payment are independent. No real payments or authentication; use fictional inputs. Town fixtures are starter data only. Prior checklist for paid sample remains applicable.
+
+Follow-up review: initial registration selected plan must appear immediately in dashboard as awaiting discussion; request discussion, use explicitly labeled staff-assignment simulation, return to overview, confirm plan visible. Check no preset prices on membership or tour pages. Navigate Explore Nigeria → Osun → Osogbo → Sacred Grove; breadcrumb returns to town; wrong-town place URL is rejected; towns without content show a clear empty state.

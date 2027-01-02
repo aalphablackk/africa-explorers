@@ -22,7 +22,7 @@ if (source.includes("['kastina', 'Katsina'")) throw new Error('Misspelled Katsin
 console.log(`Frontend fixture checks passed: ${count} state/FCT entries, ${manifest.routes.length} routes.`)
 
 const routes = fs.readFileSync('src/App.tsx','utf8')
-for (const route of ['/join/:state','/members','/members/:state','/members/:state/:code','/explore','/explore/:state','/explore/:state/:town']) {
+for (const route of ['/join/:state','/members','/members/:state','/members/:state/:code','/explore','/explore/:state','/explore/:state/:town','/explore/:state/:town/:place']) {
   if (!manifest.routes.some(r=>r.path===route) || !routes.includes('path="'+route+'"')) throw new Error('Missing route: '+route)
 }
 const community = fs.readFileSync('src/communityData.ts','utf8')
